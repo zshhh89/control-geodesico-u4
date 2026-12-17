@@ -1,0 +1,32 @@
+{
+  "config": {
+    "referencia_geodesica": {
+      "transport": "streamable_http",
+      "url": "https://mcp.deepwiki.com/mcp"
+    }
+  },
+  "publica": [
+    {
+      "nombre": "ask_wiki_question",
+      "descripcion": "Ask any question about a GitHub repository's codebase and get an AI-powered answer",
+      "argumentos": {
+        "repoName": "?",
+        "question": "string"
+      }
+    },
+    {
+      "nombre": "read_wiki_contents",
+      "descripcion": "View documentation about a GitHub repository.",
+      "argumentos": {
+        "repoName": "string"
+      }
+    },
+    {
+      "nombre": "read_wiki_structure",
+      "descripcion": "Get a list of documentation topics for a GitHub repository.",
+      "argumentos": {
+        "repoName": "string"
+      }
+    }
+  ]
+}

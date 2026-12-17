@@ -1,0 +1,68 @@
+════════════════════ DISENO ════════════════════
+── Grafo generado desde el código (draw_mermaid) ──
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	agente(agente)
+	herramientas(herramientas)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> agente;
+	agente -.-> __end__;
+	agente -.-> herramientas;
+	herramientas --> agente;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+📝 Guardado para tu reporte: reporte/2_grafo.mmd
+── Definición del estado en el código ──
+class Estado(TypedDict, total=False):
+    """Lo ÚNICO que viaja por el grafo: la lista de mensajes (cada nodo agrega, no reemplaza)."""
+    messages: Annotated[list, add_messages]
+
+📝 Guardado para tu reporte: reporte/2_estado.txt
+── Memoria elegida ──
+Checkpointer (corto plazo): SqliteSaver · Store (largo plazo): SqliteStore
+
+── Recorrido de UNA solicitud, nodo por nodo ──
+Solicitud: Para el proyecto P-101, selecciona los bancos a menos de 3 km del sitio y dime cuáles son aptos
+  1. [agente]       pide herramientas: ['leer_proyecto']
+  2. [herramientas] leer_proyecto → {"id": "P-101", "nombre": "Levantamiento topográfico de parque industrial", "cliente": "C-01", "muni
+  3. [agente]       pide herramientas: ['seleccionar_bancos_cercanos']
+  4. [herramientas] seleccionar_bancos_cercanos → {"sitio": {"latitud": 25.54, "longitud": -103.35}, "radio_km": 3.0, "bancos_en_el_radio": 10, "aptos
+  5. [agente]       responde: Para el proyecto P-101 en Torreón, se encontraron 10 bancos de nivel en un radio de 3 km.
+
+Lamentablemente, **no hay ban
+
+── Tabla de decisiones de diseño ──
+| Decisión | Opción elegida | Alternativa | Razón |
+|---|---|---|---|
+| Framework | LangGraph | LangChain create_agent | Necesito la pausa humana antes del correo y control de las aristas. |
+| Memoria de corto plazo | Checkpointer SQLite con thread_id | Reenviar todo el historial a mano | Se guarda solo y permite reanudar tras un reinicio. |
+| Memoria de largo plazo | Store por usuario | Un archivo JSON suelto | Se consulta por namespace y es parte del mismo ciclo. |
+| Modelo | Gemini 3.1 Flash-Lite (nivel gratuito) | Un modelo de pago más capaz | Costo cero; a cambio elige peor entre herramientas parecidas. |
+| Fuente de bancos | Servicio web del acervo de INEGI | Leer las fichas PDF banco por banco | Trae la marca de subsidencia y la cota NAVD88 de todo el municipio en una llamada. |
+| Regla de aptitud | En código, dentro de la herramienta propia | Pedirle al modelo que juzgue cada banco | La regla es determinista y auditable; el modelo solo la comunica. |
+| Estado del grafo | Solo la lista de mensajes | Guardar también los bancos descargados | Los bancos se vuelven a pedir a INEGI; guardarlos inflaría cada checkpoint. |
+📝 Guardado para tu reporte: reporte/2_decisiones.md
+
+── ¿Qué pasa con la memoria si el proceso se reinicia? ──
+── PROCESO 1 ──
+👤 Tú: Me llamo Marta. Recuerda que prefiero respuestas cortas.
+🔧 Herramienta llamada: recordar_dato_del_usuario({"clave": "nombre", "valor": "Marta"})
+   ↳ {"guardado": "nombre"}
+🔧 Herramienta llamada: recordar_dato_del_usuario({"clave": "preferencia_respuesta", "valor": "corta"})
+   ↳ {"guardado": "preferencia_respuesta"}
+🤖 Agente: Hola Marta, entendido. Quedo a tus órdenes para el control geodésico.
+
+   (se destruye el agente y se cierran las conexiones: simula un reinicio)
+
+── PROCESO 2 (nada en RAM: todo viene del archivo) ──
+Corto plazo → mensajes recuperados del checkpointer: 5
+Largo plazo → datos recuperados del store: {'nombre': 'Marta', 'preferencia_respuesta': 'corta'}
+👤 Tú: ¿Cómo me llamo y qué formato de respuesta prefiero?
+🤖 Agente: Te llamas Marta y prefieres respuestas cortas.

@@ -1,0 +1,41 @@
+control-geodesico-u4/
+├── reporte/
+│   ├── 1_arbol.txt
+│   ├── 2_decisiones.md
+│   ├── 2_estado.txt
+│   ├── 2_grafo.mmd
+│   ├── 3_conversacion.txt
+│   ├── 3_herramientas.md
+│   ├── 3_mcp.txt
+│   ├── 3_validaciones.txt
+│   ├── 4_caso_corregido.md
+│   ├── 4_tabla_casos.md
+│   ├── 5_antes_despues.md
+│   ├── 5_jailbreak.txt
+│   ├── 5_langsmith_evaluacion.txt
+│   ├── 5_riesgos.md
+│   ├── consola_alcance.txt
+│   ├── consola_casos.txt
+│   ├── consola_controles.txt
+│   ├── consola_conversacion.txt
+│   ├── consola_corregido.txt
+│   ├── consola_diseno.txt
+│   ├── consola_herramientas.txt
+│   ├── consola_readme.txt
+│   ├── consola_repo.txt
+│   └── consola_riesgos.txt
+├── src/
+│   ├── campo.py
+│   ├── entorno.py
+│   ├── generar_evidencia.py
+│   ├── main.py
+│   ├── motor.py
+│   ├── p1_alcance.py
+│   ├── p2_diseno.py
+│   ├── p3_herramientas.py
+│   ├── p4_casos.py
+│   └── p5_controles.py
+├── .gitignore
+├── env_example
+├── README.md
+└── requirements.txt

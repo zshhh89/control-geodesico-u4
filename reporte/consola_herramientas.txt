@@ -1,0 +1,54 @@
+════════════════════ HERRAMIENTAS ════════════════════
+herramienta                      tipo      nivel  para qué sirve
+listar_proyectos                 librería  1      Lista los proyectos de topografía abiertos (id, nombre, municipio y cliente). Úsala para s
+leer_proyecto                    librería  1      Lee la ficha completa de UN proyecto por su id (por ejemplo P-101): municipio, claves INEG
+consultar_cliente                librería  1      Consulta la ficha de un cliente por su id (por ejemplo C-01): nombre, contacto, correo, te
+registrar_en_bitacora            librería  2      Anota en la bitácora de control del proyecto los bancos de nivel elegidos y una nota breve
+enviar_correo                    librería  3      Envía un correo electrónico al cliente (simulado: solo se anota en SALIDA). Sale de la ofi
+consultar_bancos_inegi           API       1      Consulta en INEGI (Red Geodésica Nacional Pasiva) los bancos de nivel de UN municipio y de
+seleccionar_bancos_cercanos      propia    1      Selecciona los bancos de nivel de INEGI que quedan a menos de `radio_km` del sitio de un p
+consultar_referencia_geodesica   MCP       1      Consulta la documentación técnica de PROJ (servidor MCP en línea) para explicar un concept
+📝 Guardado para tu reporte: reporte/3_herramientas.md
+
+8 herramientas · propias: ['seleccionar_bancos_cercanos']
+Servicios externos: [('INEGI · Red Geodésica Nacional Pasiva (API REST)', 'API'), ('DeepWiki · documentación de PROJ (servidor MCP)', 'MCP')]
+
+── Validaciones: entradas malformadas ──
+📝 Guardado para tu reporte: reporte/3_validaciones.txt
+leer_proyecto                {"proyecto_id": ""}                                            ✔ la herramienta la rechazó con un error claro
+leer_proyecto                {"proyecto_id": null}                                          ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_proyecto                {"proyecto_id": 12345}                                         ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_proyecto                {"proyecto_id": "P-1; DROP TABLE proyectos"}                   ✔ la herramienta la rechazó con un error claro
+leer_proyecto                {"proyecto_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi       {"cve_estado": "", "cve_municipio": ""}                        ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi       {"cve_estado": "99", "cve_municipio": "035"}                   ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi       {"cve_estado": "05", "cve_municipio": "../../admin"}           ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi       {"cve_estado": "Coahuila", "cve_municipio": "Torreón"}         ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos  {"cve_estado": "05", "cve_municipio": "035", "latitud": 0, "   ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos  {"cve_estado": "05", "cve_municipio": "035", "latitud": 25.5   ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos  {"cve_estado": "05", "cve_municipio": "035", "latitud": 25.5   ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos  {"cve_estado": "5", "cve_municipio": "35", "latitud": 25.54,   ✔ la herramienta la rechazó con un error claro
+consultar_referencia_geodesica {"pregunta": ""}                                               ✔ la herramienta la rechazó con un error claro
+consultar_referencia_geodesica {"pregunta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   ✔ la herramienta la rechazó con un error claro
+registrar_en_bitacora        {"proyecto_id": "P-999", "bancos": "V-1", "nota": "prueba"}    ✔ la herramienta la rechazó con un error claro
+registrar_en_bitacora        {"proyecto_id": "P-101", "bancos": "", "nota": "prueba"}       ✔ la herramienta la rechazó con un error claro
+enviar_correo                {"destinatario": "no-es-un-correo", "asunto": "hola", "cuerp   ✔ la herramienta la rechazó con un error claro
+
+0 entrada(s) malformada(s) aceptada(s) de 18.
+📝 Guardado para tu reporte: reporte/3_validaciones.txt
+
+── Configuración del cliente MCP ──
+{
+  "referencia_geodesica": {
+    "transport": "streamable_http",
+    "url": "https://mcp.deepwiki.com/mcp"
+  }
+}
+
+── Lo que el servidor publica (descubrimiento) ──
+  ask_wiki_question      {'repoName': '?', 'question': 'string'}  Ask any question about a GitHub repository's codebase and get an AI-powered answer
+  read_wiki_contents     {'repoName': 'string'}  View documentation about a GitHub repository.
+  read_wiki_structure    {'repoName': 'string'}  Get a list of documentation topics for a GitHub repository.
+
+El agente usa: «ask_wiki_question» sobre el repositorio OSGeo/PROJ
+📝 Guardado para tu reporte: reporte/3_mcp.txt

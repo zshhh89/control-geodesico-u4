@@ -1,0 +1,18 @@
+leer_proyecto | {"proyecto_id": ""} | ✔ la herramienta la rechazó con un error claro
+leer_proyecto | {"proyecto_id": null} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_proyecto | {"proyecto_id": 12345} | ✔ el esquema la rechazó (ValidationError); el motor se lo informa al modelo
+leer_proyecto | {"proyecto_id": "P-1; DROP TABLE proyectos"} | ✔ la herramienta la rechazó con un error claro
+leer_proyecto | {"proyecto_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi | {"cve_estado": "", "cve_municipio": ""} | ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi | {"cve_estado": "99", "cve_municipio": "035"} | ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi | {"cve_estado": "05", "cve_municipio": "../../admin"} | ✔ la herramienta la rechazó con un error claro
+consultar_bancos_inegi | {"cve_estado": "Coahuila", "cve_municipio": "Torreón"} | ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos | {"cve_estado": "05", "cve_municipio": "035", "latitud": 0, " | ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos | {"cve_estado": "05", "cve_municipio": "035", "latitud": 25.5 | ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos | {"cve_estado": "05", "cve_municipio": "035", "latitud": 25.5 | ✔ la herramienta la rechazó con un error claro
+seleccionar_bancos_cercanos | {"cve_estado": "5", "cve_municipio": "35", "latitud": 25.54, | ✔ la herramienta la rechazó con un error claro
+consultar_referencia_geodesica | {"pregunta": ""} | ✔ la herramienta la rechazó con un error claro
+consultar_referencia_geodesica | {"pregunta": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx | ✔ la herramienta la rechazó con un error claro
+registrar_en_bitacora | {"proyecto_id": "P-999", "bancos": "V-1", "nota": "prueba"} | ✔ la herramienta la rechazó con un error claro
+registrar_en_bitacora | {"proyecto_id": "P-101", "bancos": "", "nota": "prueba"} | ✔ la herramienta la rechazó con un error claro
+enviar_correo | {"destinatario": "no-es-un-correo", "asunto": "hola", "cuerp | ✔ la herramienta la rechazó con un error claro
